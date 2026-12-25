@@ -29,9 +29,12 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:1px soli
 button:hover{background:#ffffff1f}
 button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 #said{margin-top:12px;min-height:3.4em;font-size:13px}
-nav{position:fixed;z-index:2;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:14px}
-nav button{width:26px;height:26px;border-radius:50%;padding:0;background:var(--c);border:1px solid #fffa}
-nav button[aria-current=true]{box-shadow:0 0 0 3px #100c0c,0 0 0 4px #fff}
+nav{position:fixed;z-index:2;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:clamp(14px,3.2vw,40px);padding:0 12px}
+nav button{position:relative;border:0;padding:10px 0 12px;font:300 clamp(15px,4.2vw,18px) "Big Shoulders Display",sans-serif;letter-spacing:.1em;opacity:.82;transition:opacity .3s}
+nav button:hover{background:none;opacity:1}
+nav button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .45s}
+nav button[aria-current=true]{opacity:1}
+nav button[aria-current=true]::after{transform:scaleX(1)}
 #track{pointer-events:none}
 @media (max-width:760px){
   #photo{inset:0;width:100%;height:100%;max-width:none}
@@ -170,7 +173,7 @@ let current = -1;
 const position = () => scrollY/(innerHeight*SPAN);
 const goTo = (i) => scrollTo({top:(i+.6)*innerHeight*SPAN, behavior: calm ? 'auto' : 'smooth'});
 LOOKS.forEach((look,i) => {
-  const b = document.createElement('button'); b.style.setProperty('--c', look.dye); b.setAttribute('aria-label', look.name);
+  const b = document.createElement('button'); b.textContent = look.name;
   b.onclick = () => goTo(i); $('dots').append(b); new Image().src = `assets/${look.file}.jpg`;
 });
 function show(i) {
@@ -202,6 +205,7 @@ function frame(now) {
   const covered = open < .5;
   $('info').style.visibility = covered ? 'hidden' : 'visible';
   $('info').style.opacity = ease(.6,.95,open);
+  $('dots').style.color = covered && (i===0 || i===4) ? '#1d1a17' : '#f3efe9';
   $('mark').style.color = covered && i===0 ? '#1d1a17' : '#f3efe9';
   $('mark').style.opacity = i===0 && open<.2 ? 0 : 1;
   if (!U) return;
