@@ -68,7 +68,9 @@ dialog::backdrop{background:#000c}
 dialog h2{font-size:46px}
 dialog ul{list-style:none;margin:12px 0 20px}
 dialog li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #f3efe933;padding:11px 0}
-dialog li button{border:0;padding:4px 0;font-size:12px;color:#b9b0a8}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty b{font-weight:400;min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+dialog .qty button{width:40px;height:40px;padding:0;border:1px solid #f3efe944;border-radius:50%;font-size:18px;line-height:1;touch-action:manipulation}
 dialog label{display:block;font-size:13px;margin-bottom:18px;color:#b9b0a8}
 dialog input{display:block;width:100%;padding:10px 0;font:inherit;color:#f3efe9;background:none;border:0;border-bottom:1px solid #f3efe966}
 #send{display:inline-block;color:#100c0c;background:#f3efe9;text-decoration:none;padding:13px 24px}
@@ -291,10 +293,16 @@ if (!Array.isArray(bag)) bag = [];
 function renderBag() {
   try { localStorage.setItem('hijibtis-bag', JSON.stringify(bag)); } catch {}
   $('bagBtn').textContent = `Bag (${bag.length})`;
-  $('items').replaceChildren(...bag.map((name,i) => {
-    const li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('button');
-    t.textContent = name; b.textContent = 'Remove'; b.onclick = () => { bag.splice(i,1); renderBag(); };
-    li.append(t,b); return li;
+  const counts = new Map(); bag.forEach(n => counts.set(n, (counts.get(n)||0) + 1));
+  $('items').replaceChildren(...[...counts].map(([name,qty]) => {
+    const li = document.createElement('li'), t = document.createElement('span'), step = document.createElement('span'), n = document.createElement('b');
+    const key = (label, aria, act) => { const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-label', aria);
+      b.onclick = () => { act(); renderBag(); $('items').querySelector(`[aria-label="${aria}"]`)?.focus(); }; return b; };
+    t.textContent = name; n.textContent = qty; step.className = 'qty';
+    step.append(
+      key('−', `One less ${name}`, () => bag.splice(bag.lastIndexOf(name),1)), n,
+      key('+', `One more ${name}`, () => bag.splice(bag.lastIndexOf(name)+1,0,name)));
+    li.append(t,step); return li;
   }));
   if (!bag.length) $('items').textContent = 'Nothing here yet. Add a piece you like.';
   $('send').hidden = $('lengthBox').hidden = !bag.length;
@@ -307,9 +315,14 @@ function add(name, button) {
 }
 $('order').onclick = e => add(`${LOOKS[current].name}${current===4 ? ' hijab' : current===5 ? ' (black)' : ' abaya'}`, e.target);
 $('bagBtn').onclick = () => $('bag').showModal();
+// close when the tap starts and ends outside the box
+const outside = e => { const r = $('bag').getBoundingClientRect(); return e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom; };
+let pressedOutside = false;
+$('bag').onpointerdown = e => pressedOutside = e.target === $('bag') && outside(e);
+$('bag').onclick = e => { if (pressedOutside && e.target === $('bag') && outside(e)) $('bag').close(); };
 $('send').onclick = async () => {
   const len = $('length').value.trim();
-  const text = 'Salam! I would like to order:\n' + bag.map(n => '- ' + n).join('\n') + (len ? `\nHeight / length: ${len}` : '');
+  const text = 'Salam! I would like to order:\n' + [...new Set(bag)].map(n => `- ${n} x${bag.filter(m => m===n).length}`).join('\n') + (len ? `\nHeight / length: ${len}` : '');
   try { await navigator.clipboard.writeText(text); $('said').textContent = 'Message copied. Paste it in the DM and send.'; }
   catch { $('said').textContent = `Send this in the DM: ${text}`; }
 };
