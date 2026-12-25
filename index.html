@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hijibtis</title>
+<meta property="og:title" content="Hijibtis | Modesty beautifies you">
+<meta property="og:description" content="Abayas, hijabs and maxis by four sisters in Karachi. Order by Instagram DM.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shajedulkarim.github.io/hijibtis/">
+<meta property="og:image" content="https://shajedulkarim.github.io/hijibtis/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Hijibtis abaya and hijab lookbook. Drag across a silk surface to crease it, scroll to part it like a curtain over photos of each look, and order through Instagram.">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100;300&family=Alexandria:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +34,7 @@ header::before{left:0;top:0;border-width:1px 0 0 1px}header::after{right:0;botto
 button{font:inherit;cursor:pointer;color:inherit;background:none;border:1px solid currentColor;padding:12px 22px}
 button:hover{background:#ffffff1f}
 button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-#said{margin-top:12px;min-height:3.4em;font-size:13px}
+#said{font-size:13px}
 nav{position:fixed;z-index:2;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:clamp(14px,3.2vw,40px);padding:0 12px}
 nav button{position:relative;border:0;padding:10px 0 12px;font:300 clamp(15px,4.2vw,18px) "Big Shoulders Display",sans-serif;letter-spacing:.1em;opacity:.82;transition:opacity .3s}
 nav button:hover{background:none;opacity:1}
@@ -36,7 +42,42 @@ nav button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:
 nav button[aria-current=true]{opacity:1}
 nav button[aria-current=true]::after{transform:scaleX(1)}
 #track{pointer-events:none}
+#top{position:fixed;z-index:3;top:22px;right:24px;display:flex;gap:22px}
+#top button{border:0;padding:6px 0;background:none;font:300 19px "Big Shoulders Display",sans-serif;letter-spacing:.14em;text-shadow:0 0 12px #0004}
+#top.ink button{color:#1d1a17;text-shadow:none}
+#shop{position:relative;z-index:1;background:#efebe4;color:#1d1a17;padding:120px 24px 70px}
+.wrap{max-width:980px;margin:0 auto}
+#shop h2{font-size:clamp(44px,7vw,84px);margin-bottom:8px}
+#shop h3{font:300 30px "Big Shoulders Display",sans-serif;letter-spacing:.08em;margin:72px 0 4px;padding-bottom:12px;border-bottom:1px solid #1d1a1733}
+.row{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid #1d1a1733}
+.row img{width:120px;height:150px;object-fit:cover}
+.row img.cut{object-fit:contain;mix-blend-mode:multiply}
+.row strong{display:block;font:300 28px "Big Shoulders Display",sans-serif;letter-spacing:.06em}
+.row p{color:#5b554e;font-size:14px}
+ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:22px;counter-reset:s}
+ol li{counter-increment:s}
+ol li::before{content:counter(s);display:block;font:100 64px/1 "Big Shoulders Display",sans-serif;margin-bottom:8px}
+.prose{max-width:60ch;padding-top:18px}
+.prose+.prose{padding-top:10px}
+footer{text-align:center;margin-top:90px;color:#5b554e}
+footer a{color:#1d1a17}
+dialog{margin:auto;width:min(440px,92vw);border:0;padding:30px;background:#efebe4;color:#1d1a17}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:42px}
+dialog ul{list-style:none;margin:10px 0 18px}
+dialog li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #1d1a1733;padding:10px 0}
+dialog li button{border:0;padding:4px 0;text-decoration:underline;font-size:13px}
+dialog label{display:block;font-size:13px;margin-bottom:16px}
+dialog input{display:block;width:100%;margin-top:6px;padding:10px;font:inherit;border:1px solid #1d1a1766;background:#fff}
+#send{display:inline-block;color:#efebe4;background:#1d1a17;text-decoration:none;padding:13px 22px}
+#send[hidden],dialog label[hidden]{display:none}
+#dots{transition:opacity .3s}
 @media (max-width:760px){
+  .row{grid-template-columns:84px 1fr;gap:16px}
+  .row img{width:84px;height:110px;grid-row:span 2}
+  .row button{justify-self:start;padding:8px 18px}
+  ol{grid-template-columns:1fr}
+  #top{right:16px;gap:16px}
   #photo{inset:0;width:100%;height:100%;max-width:none}
   #info{left:0;right:0;bottom:0;width:auto;padding:90px 22px 66px;background:linear-gradient(#0000,#000d 45%)}
   header{left:16px;font-size:20px}
@@ -51,8 +92,7 @@ nav button[aria-current=true]::after{transform:scaleX(1)}
     <h2 id="name"></h2>
     <p id="line"></p>
     <p style="margin:6px 0 18px">Price and size confirmed in DM.</p>
-    <a id="order" href="https://ig.me/m/hijibtis" target="_blank" rel="noopener"></a>
-    <p id="said" role="status"></p>
+    <button id="order"></button>
   </section>
   <canvas id="silk" aria-hidden="true"></canvas>
   <div id="cover">
@@ -63,6 +103,37 @@ nav button[aria-current=true]::after{transform:scaleX(1)}
 </main>
 <nav id="dots" aria-label="Looks"></nav>
 <div id="track"></div>
+<div id="top"><button id="toShop">Shop</button><button id="bagBtn">Bag (0)</button></div>
+
+<section id="shop">
+  <div class="wrap">
+    <h2>The wardrobe</h2>
+    <p>Add as many pieces as you like, then send one message.</p>
+    <h3>Maxis</h3><div id="maxis"></div>
+    <h3>Hijabs</h3><div id="hijabs"></div>
+    <h3>Carry</h3><div id="carry"></div>
+    <h3>How to order</h3>
+    <ol>
+      <li>Add your pieces to the bag.</li>
+      <li>Tap the order button. Your message is copied and Instagram opens.</li>
+      <li>Paste it in the DM and send. We reply to confirm.</li>
+    </ol>
+    <h3>Finding your length</h3>
+    <p class="prose">Wearing the shoes you would wear with it, measure from the top of your shoulder straight down to where you want the hem. Add that number, or your height, in your bag.</p>
+    <h3>Price, delivery and exchanges</h3>
+    <p class="prose">Ask us in the DM. We will tell you the price, delivery charges, payment options and exchange terms for your order.</p>
+    <footer>Modesty beautifies you.<br>Owned by four sisters in Karachi.<br><a href="https://www.instagram.com/hijibtis/" target="_blank" rel="noopener">@hijibtis on Instagram</a></footer>
+  </div>
+</section>
+
+<dialog id="bag" aria-labelledby="bagTitle">
+  <h2 id="bagTitle">Your bag</h2>
+  <ul id="items"></ul>
+  <label id="lengthBox">Your height or abaya length (optional)<input id="length" autocomplete="off" placeholder="5 ft 4, or 54 inches"></label>
+  <a id="send" href="https://ig.me/m/hijibtis" target="_blank" rel="noopener">Order on Instagram</a>
+  <p id="said" role="status" style="margin:12px 0"></p>
+  <form method="dialog"><button>Keep looking</button></form>
+</dialog>
 
 <script>
 // Names for Pearl, Cheri and Matcha come from the Instagram captions.
@@ -184,14 +255,55 @@ function show(i) {
   $('name').textContent = look.name; $('line').textContent = look.line;
   $('title').textContent = i ? look.name : 'HIJIBTIS';
   $('sub').textContent = i ? look.sub : 'Modesty beautifies you';
-  $('order').textContent = `Order ${look.name} on Instagram`; $('said').textContent = '';
+  $('order').textContent = `Add ${look.name} to bag`;
   [...$('dots').children].forEach((d,j) => d.setAttribute('aria-current', i===j));
 }
-$('order').onclick = async () => {
-  const text = `Salam! I would like to order: ${LOOKS[current].name}`;
+
+/* ---------- bag ---------- */
+let bag = [];
+try { bag = JSON.parse(localStorage.getItem('hijibtis-bag')) || []; } catch {}
+if (!Array.isArray(bag)) bag = [];
+function renderBag() {
+  try { localStorage.setItem('hijibtis-bag', JSON.stringify(bag)); } catch {}
+  $('bagBtn').textContent = `Bag (${bag.length})`;
+  $('items').replaceChildren(...bag.map((name,i) => {
+    const li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('button');
+    t.textContent = name; b.textContent = 'Remove'; b.onclick = () => { bag.splice(i,1); renderBag(); };
+    li.append(t,b); return li;
+  }));
+  if (!bag.length) $('items').textContent = 'Nothing here yet. Add a piece you like.';
+  $('send').hidden = $('lengthBox').hidden = !bag.length;
+  $('said').textContent = '';
+}
+function add(name, button) {
+  bag.push(name); renderBag();
+  const label = button.textContent; button.textContent = 'Added'; button.disabled = true;
+  setTimeout(() => { button.disabled = false; button.textContent = button.id === 'order' ? `Add ${LOOKS[current].name} to bag` : label; }, 1200);
+}
+$('order').onclick = e => add(`${LOOKS[current].name}${current===4 ? ' hijab' : current===5 ? ' (black)' : ' abaya'}`, e.target);
+$('bagBtn').onclick = () => $('bag').showModal();
+$('send').onclick = async () => {
+  const len = $('length').value.trim();
+  const text = 'Salam! I would like to order:\n' + bag.map(n => '- ' + n).join('\n') + (len ? `\nHeight / length: ${len}` : '');
   try { await navigator.clipboard.writeText(text); $('said').textContent = 'Message copied. Paste it in the DM and send.'; }
   catch { $('said').textContent = `Send this in the DM: ${text}`; }
 };
+
+/* ---------- wardrobe ---------- */
+for (const [box,file,name,line,cut] of [
+  ['maxis','cocoa-maxi','Cocoa maxi','A clean long line in deep brown.',true],
+  ['maxis','black-maxi','Black maxi','To wear alone or under an open abaya.',true],
+  ['hijabs','pistachio-hijab','Pistachio hijab','From the Ramadan hijab collection.'],
+  ['hijabs','black','Black hijab','The one that goes with everything.'],
+  ['carry','tote','Hijibtis tote','Our name, on an everyday tote.']
+]) {
+  const row = document.createElement('div'), img = new Image(), text = document.createElement('div'), h = document.createElement('strong'), l = document.createElement('p'), b = document.createElement('button');
+  row.className = 'row'; img.src = `assets/${file}.jpg`; img.alt = name; img.loading = 'lazy'; if (cut) img.className = 'cut';
+  h.textContent = name; l.textContent = line; b.textContent = 'Add to bag'; b.onclick = () => add(name, b);
+  text.append(h,l); row.append(img,text,b); $(box).append(row);
+}
+$('toShop').onclick = () => $('shop').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+renderBag();
 $('track').style.height = `${LOOKS.length*SPAN*100}vh`;
 
 const ease = (a,b,x) => { const t = Math.min(1, Math.max(0, (x-a)/(b-a))); return t*t*(3-2*t); };
@@ -201,6 +313,12 @@ function frame(now) {
   requestAnimationFrame(frame);
   const p = Math.min(position(), LOOKS.length-.3), i = Math.floor(p), t = p-i;
   show(i);
+  const shopTop = $('shop').getBoundingClientRect().top;
+  const inShop = shopTop < innerHeight*.85;
+  $('dots').style.opacity = inShop ? 0 : 1; $('dots').style.visibility = inShop ? 'hidden' : 'visible';
+  $('mark').style.visibility = shopTop < 70 && scrollY > 0 ? 'hidden' : 'visible';
+  $('top').classList.toggle('ink', shopTop < 40 || (p < .3 && (i===0)));
+  if (shopTop <= 0) return; // silk is fully covered, stop drawing
   const open = U ? ease(.1,.48,t) - (i < LOOKS.length-1 ? ease(.8,.98,t) : 0) : 1;
   const covered = open < .5;
   $('info').style.visibility = covered ? 'hidden' : 'visible';
