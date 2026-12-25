@@ -49,7 +49,10 @@ nav button[aria-current=true]::after{transform:scaleX(1)}
 .wrap{max-width:1180px;margin:0 auto}
 #shop h2{font-size:clamp(56px,10vw,140px);letter-spacing:.08em}
 #shop .lede{color:#b9b0a8;margin-top:14px}
-#rail{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:7vh;border-top:1px solid #f3efe955}
+.racks{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;margin-top:7vh}
+#shop .racks h3{font:100 clamp(34px,3.8vw,50px) "Big Shoulders Display",sans-serif;letter-spacing:.14em;margin-bottom:12px}
+.rail{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid #f3efe955}
+.hijabs .drape .silk{aspect-ratio:1/1.4;border-radius:0 0 50% 50%/0 0 22% 22%}
 .drape{display:flex;flex-direction:column;align-items:center}
 .drape .silk{width:100%;aspect-ratio:1/2.1;background:center/cover var(--c);box-shadow:0 30px 60px #000a;transform-origin:top;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .drape:hover .silk{transform:scaleY(1.025)}
@@ -88,8 +91,8 @@ dialog input{display:block;width:100%;padding:10px 0;font:inherit;color:#f3efe9;
 #top.dim::before{opacity:1}
 #dots{transition:opacity .3s}
 @media (max-width:760px){
-  #rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-24px;padding:0 14vw}
-  .drape{flex:0 0 72vw;scroll-snap-align:center}
+  .racks{grid-template-columns:1fr;row-gap:9vh}
+  .rail{gap:14px}
   #top{right:16px;gap:16px}
   #photo{inset:0;width:100%;height:100%;max-width:none}
   #info{left:0;right:0;bottom:0;width:auto;padding:90px 22px 66px;background:linear-gradient(#0000,#000d 45%)}
@@ -121,8 +124,11 @@ dialog input{display:block;width:100%;padding:10px 0;font:inherit;color:#f3efe9;
 <section id="shop">
   <div class="wrap">
     <h2>The wardrobe</h2>
-    <p class="lede">Maxis and hijabs, shown in their colour. Ask for photos in the DM.</p>
-    <div id="rail"></div>
+    <p class="lede">Shown in their colour. Ask for photos in the DM.</p>
+    <div class="racks">
+      <div><h3>Maxis</h3><div class="rail" id="maxis"></div></div>
+      <div class="hijabs"><h3>Hijabs</h3><div class="rail" id="hijabs"></div></div>
+    </div>
 
     <div class="block">
       <h3>The tote</h3>
@@ -346,7 +352,7 @@ function hang() {
     const d = document.createElement('div'), silk = document.createElement('div'), h = document.createElement('strong'), l = document.createElement('span'), b = document.createElement('button');
     d.className = 'drape'; silk.className = 'silk'; silk.style.setProperty('--c', hex); silk.style.backgroundImage = swatch(hex);
     h.textContent = name; l.textContent = line; b.className = 'link'; b.textContent = 'Add to bag'; b.onclick = () => add(name, b);
-    d.append(silk,h,l,b); $('rail').append(d);
+    d.append(silk,h,l,b); $(name.endsWith('maxi') ? 'maxis' : 'hijabs').append(d);
   }
 }
 $('tote').onclick = e => add('Hijibtis tote', e.target);
